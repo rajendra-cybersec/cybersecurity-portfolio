@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rajendra Jatav's cybersecurity portfolio featuring Splunk, Cisco Packet Tracer, and Python security projects.">
+<title>Rajendra Jatav | Cybersecurity Portfolio</title>
+<style>
+:root{color-scheme:dark;--bg:#101618;--panel:#182123;--ink:#f1f5ea;--muted:#b6c5bf;--accent:#d2f68e;--line:#364543}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.25em}a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.wrap{max-width:1120px;margin:auto;padding-inline:clamp(20px,5vw,64px)}
+main > section[hidden]{display:none}nav a[aria-current=page]{color:var(--accent);text-decoration:underline;text-underline-offset:.35em}
+header{border-bottom:1px solid var(--line)}nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:72px;flex-wrap:wrap;padding-block:12px}nav a{text-decoration:none}nav a:hover,summary:hover{color:var(--accent)}.brand{font-weight:780}.nav-links{display:flex;gap:clamp(12px,3vw,28px);flex-wrap:wrap;color:var(--muted)}
+.hero{padding:clamp(64px,10vw,125px) 0;display:grid;grid-template-columns:3fr 2fr;gap:clamp(24px,6vw,72px);align-items:center}.location,.eyebrow{font: .875rem/1.4 ui-monospace,monospace;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(3rem,8vw,6.7rem);line-height:.93;letter-spacing:-.08em;margin:.2em 0}h2{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;letter-spacing:-.05em;margin-bottom:24px}h3{line-height:1.25;font-size:1.35rem}.intro{color:var(--muted);max-width:52ch;margin:16px 0 24px}.button{display:inline-block;padding:.65rem 1rem;background:var(--accent);color:#152012;text-decoration:none;font-weight:750;border-radius:6px}
+.profile{border:1px solid var(--line);background:var(--panel);padding:clamp(20px,4vw,40px);border-radius:12px}.profile h2{font-size:clamp(1.45rem,3vw,2.15rem);margin:12px 0 18px}.profile ul{padding-left:1.2rem;margin:0;color:var(--muted)}li::marker{color:var(--accent)}
+section{scroll-margin-top:20px}.band{border-top:1px solid var(--line);padding-block:clamp(38px,7vw,70px)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;flex-direction:column;gap:12px}.card p,.timeline p{color:var(--muted)}.card details{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}.card summary{cursor:pointer;font-weight:650}.card details p{margin-top:8px}.timeline{display:grid;gap:18px}.timeline article{border-left:2px solid var(--line);padding-left:14px}.split{display:grid;grid-template-columns:1fr 1fr;gap:32px}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted)}.skip{position:absolute;top:-100px}.skip:focus{top:10px;background:var(--bg);z-index:2}.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:8px 0}.chips li{border:1px solid var(--line);border-radius:5px;padding:3px 8px;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.hero,.grid,.split{grid-template-columns:1fr}.hero{padding-block:52px}.grid{gap:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Motion is optional and content stays visible without JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes portfolio-enter {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > div { animation: portfolio-enter .55s ease-out both; }
+  .hero .profile { animation: portfolio-enter .55s .10s ease-out both; }
+  .band.is-entering { animation: portfolio-enter .48s ease-out both; }
+  .card, .button { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .card:focus-within { border-color: var(--accent); }
+  @media (hover: hover) {
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 12px 25px #0004; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 6px 17px #0005; }
+  }
+}
+
+body { isolation: isolate; }
+.digital-rain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .34;
+}
+
+.resume-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.resume-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto}
+.hero-resume{margin-inline-start:1rem;display:inline-block}
+@media(max-width:760px){.resume-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas class="digital-rain" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#home">Rajendra Jatav</a><div class="nav-links"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#certifications">Certifications</a><a href="#resume">Resume</a><a href="#connect">Connect</a></div></nav></header>
+<main class="wrap" id="main" tabindex="-1">
+<section class="hero" id="home" aria-labelledby="name">
+<div><p class="location">Bhopal, Madhya Pradesh</p><h1 id="name">Rajendra<br>Jatav</h1><p class="intro">Computer science graduate and M.Tech AI student with hands-on projects in security monitoring, network simulation, and Android permission analysis.</p><a class="button" href="#projects">Explore projects</a><a class="hero-resume" href="#resume">View Resume</a></div>
+<aside class="profile"><p class="eyebrow">Roles I’m targeting</p><h2>Cybersecurity &amp; network operations</h2><ul><li>SOC Analyst L1</li><li>Junior Cybersecurity Analyst</li><li>Network Engineer Trainee / NOC L1</li><li>Desktop Support L1</li></ul></aside>
+</section>
+<section class="band" id="projects" aria-labelledby="projects-title"><h2 id="projects-title">Selected projects</h2><div class="grid">
+<article class="card"><p class="eyebrow">Security operations</p><h3>Virtual SOC Lab</h3><p>Built a VMware lab with Windows, Active Directory, and Splunk to practice security monitoring.</p><ul class="chips" aria-label="Tools"><li>Splunk</li><li>VMware</li><li>Active Directory</li></ul><details><summary>What I practiced</summary><p>Searching and reviewing logs in Splunk. Separate TryHackMe exercises covered phishing investigation, SIEM fundamentals, and introductory EDR concepts.</p></details></article>
+<article class="card"><p class="eyebrow">Networking</p><h3>Network Simulation Lab</h3><p>Used Cisco Packet Tracer to simulate network topologies and test connectivity.</p><ul class="chips" aria-label="Tools"><li>Packet Tracer</li><li>TCP/IP</li></ul><details><summary>What I practiced</summary><p>Basic network configuration, topology simulation, and connectivity checks in a classroom-style lab environment.</p></details></article>
+<article class="card"><p class="eyebrow">Security scripting</p><h3>Android App &amp; Permission Scanner</h3><p>Built a Python and ADB project to identify hidden apps and review app permissions on Android.</p><ul class="chips" aria-label="Tools"><li>Python</li><li>ADB</li><li>Android</li></ul><details><summary>What the scanner does</summary><p>Surfaces app and permission information for manual review. That information helps identify what warrants a closer look.</p></details></article>
+</div></section>
+<section class="band split" id="skills" aria-labelledby="skills-title">
+<div><h2 id="skills-title">Technical skills</h2><p class="intro">Cybrom Technology training and hands-on lab practice</p></div>
+<div class="timeline">
+<article><h3>Networking</h3><p>TCP/IP, DNS, DHCP, network troubleshooting, Cisco Packet Tracer, and Wireshark.</p></article>
+<article><h3>Windows Server &amp; Linux</h3><p>Windows Server 2022, Active Directory lab practice, Red Hat Linux, Kali Linux, and VMware.</p></article>
+<article><h3>Ethical hacking, web security &amp; IT audit</h3><p>CEH coursework, web application security, IT audit fundamentals, and vulnerability assessment and penetration testing (VAPT) coursework.</p></article>
+<article><h3>Cloud fundamentals</h3><p>Amazon Web Services (AWS) and Microsoft Azure.</p></article>
+<article><h3>Python &amp; Android forensics</h3><p>Python scripting, Android Debug Bridge (ADB), and introductory Android forensics focused on app and permission review.</p></article>
+<article><h3>Security operations</h3><p>Splunk, SIEM fundamentals, log analysis, phishing analysis, and EDR fundamentals.</p></article>
+</div>
+</section>
+<section class="band split" id="background" aria-labelledby="background-title"><div><h2 id="background-title">Education &amp; training</h2></div><div class="timeline"><article><h3>M.Tech in Artificial Intelligence</h3><p>SAGE University, Bhopal · Expected 2028</p></article><article><h3>B.Tech in CSE (Data Science)</h3><p>Prestige Institute of Management and Research, Bhopal · RGPV affiliated · 2026</p></article><article><h3>Cybersecurity training</h3><p>Cybrom Technology Pvt. Ltd., Bhopal</p></article></div></section>
+<section class="band" id="certifications" aria-labelledby="certifications-title">
+<h2 id="certifications-title">Certifications &amp; badges</h2>
+<div class="grid">
+<article class="card"><p class="eyebrow">Cisco · 2025</p><h3>Cisco coursework certificates</h3><ul><li>Networking</li><li>CyberOps</li><li>Cybersecurity Essentials</li></ul></article>
+<article class="card"><p class="eyebrow">EU Cyber Academy · 2026</p><h3>CRPO</h3></article>
+<article class="card"><p class="eyebrow">TryHackMe</p><h3>Defensive Toolsmith</h3><p>Training badge</p><div class="resume-actions"><a href="https://tryhackme.com/p/rajendra.cybersec">View TryHackMe profile</a></div></article>
+</div>
+</section>
+<section class="band" id="resume" aria-labelledby="resume-title">
+<h2 id="resume-title">Resume</h2>
+<div class="resume-grid">
+<article class="card"><h3>ATS Resume</h3><p>Single-column Word resume for job portals and online applications.</p><div class="resume-actions"><a class="button" href="Rajendra_Jatav_ATS_Resume.docx" download>Download ATS Resume</a></div></article>
+<article class="card"><h3>Designed Resume</h3><p>Formatted PDF for sharing directly with recruiters.</p><div class="resume-actions"><a class="button" href="Rajendra_Jatav_Designed_Resume.pdf">Preview PDF</a><a href="Rajendra_Jatav_Designed_Resume.pdf" download>Download PDF</a></div></article>
+</div>
+</section>
+<section class="band split" id="connect" aria-labelledby="connect-title">
+<div><h2 id="connect-title">Connect</h2></div>
+<div class="timeline">
+<article><h3><a href="https://www.linkedin.com/in/rajendra-cybersec/">LinkedIn</a></h3><p>Connect with me about cybersecurity and network operations roles.</p></article>
+<article><h3><a href="https://github.com/rajendra-cybersec">GitHub</a></h3><p>Browse my repositories and project code.</p></article>
+<article><h3><a href="https://tryhackme.com/p/rajendra.cybersec">TryHackMe</a></h3><p>View my cybersecurity training profile.</p></article>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Rajendra Jatav · Cybersecurity portfolio</div></footer>
+
+<script>
+(() => {
+  const sections = [...document.querySelectorAll('main > section[id]')];
+  const links = document.querySelectorAll('.nav-links a');
+
+  function showSection() {
+    const requested = location.hash.slice(1);
+    const active = sections.find(section => section.id === requested) || sections[0];
+    for (const section of sections) section.hidden = section !== active;
+    for (const link of links) {
+      if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    if (requested !== 'main') window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.querySelector('.skip').addEventListener('click', (event) => {
+    event.preventDefault();
+    document.getElementById('main').focus();
+  });
+  window.addEventListener('hashchange', showSection);
+  showSection();
+})();
+</script>
+
+<script>
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-entering');
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.band').forEach((section) => observer.observe(section));
+}
+</script>
+
+<script>
+(() => {
+  const canvas = document.querySelector('.digital-rain');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const glyphs = '0123456789@#$%&*+=<>!?/{}[]';
+  const spacing = 23;
+  let streams = [];
+  let width = 0;
+  let height = 0;
+  let timer;
+
+  function draw(advance) {
+    context.clearRect(0, 0, width, height);
+    for (const stream of streams) {
+      for (let offset = 0; offset < stream.trail.length; offset++) {
+        const y = stream.y - offset * spacing;
+        if (y < 0 || y > height + spacing) continue;
+        context.globalAlpha = (1 - offset / stream.trail.length) * .7;
+        context.fillStyle = offset === 0 ? '#d2f68e' : '#71bd58';
+        context.fillText(stream.trail[offset], stream.x, y);
+      }
+      if (advance) {
+        stream.y += stream.speed;
+        if (stream.y - stream.trail.length * spacing > height) stream.y = -Math.random() * height * .4;
+      }
+    }
+  }
+
+  function resize() {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    context.font = '15px monospace';
+    streams = Array.from({ length: Math.ceil(width / spacing) }, (_, index) => ({
+      x: index * spacing,
+      y: Math.random() * (height + 180),
+      speed: 2 + Math.random() * 5,
+      trail: Array.from({ length: 6 + Math.floor(Math.random() * 9) }, () =>
+        glyphs[Math.floor(Math.random() * glyphs.length)]
+      )
+    }));
+    draw(false);
+  }
+
+  function updateMotion() {
+    clearInterval(timer);
+    if (!document.hidden && !reducedMotion.matches) timer = setInterval(() => draw(true), 45);
+  }
+
+  resize();
+  updateMotion();
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', updateMotion);
+  reducedMotion.addEventListener('change', updateMotion);
+})();
+</script>
+</body>
+</html>
