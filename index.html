@@ -9,7 +9,7 @@
 :root{color-scheme:dark;--bg:#101618;--panel:#182123;--ink:#f1f5ea;--muted:#b6c5bf;--accent:#d2f68e;--line:#364543}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
 a{color:inherit;text-underline-offset:.25em}a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.wrap{max-width:1120px;margin:auto;padding-inline:clamp(20px,5vw,64px)}
-main > section[hidden]{display:none}nav a[aria-current=page]{color:var(--accent);text-decoration:underline;text-underline-offset:.35em}
+main > section[hidden]{display:none}nav a[aria-current]{color:var(--accent);text-decoration:underline;text-underline-offset:.35em}
 header{border-bottom:1px solid var(--line)}nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:72px;flex-wrap:wrap;padding-block:12px}nav a{text-decoration:none}nav a:hover,summary:hover{color:var(--accent)}.brand{font-weight:780}.nav-links{display:flex;gap:clamp(12px,3vw,28px);flex-wrap:wrap;color:var(--muted)}
 .hero{padding:clamp(64px,10vw,125px) 0;display:grid;grid-template-columns:3fr 2fr;gap:clamp(24px,6vw,72px);align-items:center}.location,.eyebrow{font: .875rem/1.4 ui-monospace,monospace;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(3rem,8vw,6.7rem);line-height:.93;letter-spacing:-.08em;margin:.2em 0}h2{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;letter-spacing:-.05em;margin-bottom:24px}h3{line-height:1.25;font-size:1.35rem}.intro{color:var(--muted);max-width:52ch;margin:16px 0 24px}.button{display:inline-block;padding:.65rem 1rem;background:var(--accent);color:#152012;text-decoration:none;font-weight:750;border-radius:6px}
@@ -51,12 +51,87 @@ body { isolation: isolate; }
 @media(max-width:760px){.resume-grid{grid-template-columns:1fr}}
 .lab-heading { margin-block: clamp(2rem, 5vw, 3.5rem) 1rem; }
 #projects .grid { align-items: start; }
+body {
+  background: radial-gradient(ellipse at 80% 0%, #1a3230, transparent 60rem), var(--bg);
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #101618f0;
+  backdrop-filter: blur(16px);
+}
+
+nav { gap: .5rem 1.25rem; }
+.nav-links { gap: .35rem clamp(.7rem, 2vw, 1.4rem); }
+.nav-links a { display: inline-block; padding-block: .2rem; }
+.skip { z-index: 6; }
+main { min-height: 65vh; }
+main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
+
+.view-mode, .back-top {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .48rem .75rem;
+  background: var(--panel);
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.view-mode:hover, .back-top:hover { border-color: var(--accent); }
+.view-mode:focus-visible, .back-top:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.back-top { position: fixed; z-index: 4; right: 1rem; bottom: 1rem; }
+.reading-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: linear-gradient(90deg, #57c9a3, var(--accent));
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.hero h1 {
+  background: linear-gradient(115deg, var(--ink) 24%, var(--accent) 95%);
+  background-clip: text;
+  color: transparent;
+}
+
+.profile, .card {
+  background: linear-gradient(145deg, #203032, #151e20);
+  box-shadow: 0 10px 34px #0003;
+}
+
+.profile { border-top-color: #75a985; }
+.timeline article { border-left-color: #507166; }
+.timeline article:focus-within { border-left-color: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-entered { animation: portfolio-enter .48s ease-out backwards; }
+  .grid > .has-entered:nth-child(2), .resume-grid > .has-entered:nth-child(2) { animation-delay: .07s; }
+  .grid > .has-entered:nth-child(3) { animation-delay: .14s; }
+}
+
+@media (max-width: 760px) {
+  .nav-links { order: 1; width: 100%; flex-wrap: nowrap; overflow-x: auto; padding: .15rem .25rem .35rem; }
+  .nav-links a { flex: 0 0 auto; }
+}
+
+.lab-heading { margin-block: clamp(2rem, 5vw, 3.5rem) 1rem; }
+#projects .grid { align-items: start; }
+
 </style>
 </head>
 <body>
 <canvas class="digital-rain" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
-<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#home">Rajendra Jatav</a><div class="nav-links"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#certifications">Certifications</a><a href="#resume">Resume</a><a href="#connect">Connect</a></div></nav></header>
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#home">Rajendra Jatav</a><div class="nav-links"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#certifications">Certifications</a><a href="#resume">Resume</a><a href="#connect">Connect</a></div><button class="view-mode" type="button" hidden>Section view</button></nav><div class="reading-progress" aria-hidden="true"></div></header>
 <main class="wrap" id="main" tabindex="-1">
 <section class="hero" id="home" aria-labelledby="name">
 <div><p class="location">Bhopal, Madhya Pradesh</p><h1 id="name">Rajendra<br>Jatav</h1><p class="intro">Computer science graduate and M.Tech AI student with hands-on projects in security monitoring, network simulation, and Android permission analysis.</p><a class="button" href="#projects">Explore projects</a><a class="hero-resume" href="#resume">View Resume</a></div>
@@ -125,44 +200,111 @@ body { isolation: isolate; }
 </section>
 </main>
 <footer><div class="wrap">Rajendra Jatav · Cybersecurity portfolio</div></footer>
+<button class="back-top" type="button" hidden>Back to top</button>
 
 <script>
 (() => {
-  const sections = [...document.querySelectorAll('main > section[id]')];
-  const links = document.querySelectorAll('.nav-links a');
+  const header = document.querySelector('header');
+  const main = document.querySelector('main');
+  const sections = [...main.querySelectorAll(':scope > section[id]')];
+  const navLinks = [...header.querySelectorAll('.nav-links a')];
+  const sectionLinks = [...header.querySelectorAll('a[href^="#"]'), ...main.querySelectorAll('a[href^="#"]')];
+  const toggle = document.querySelector('.view-mode');
+  const backTop = document.querySelector('.back-top');
+  const progress = document.querySelector('.reading-progress');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let scrollView = false;
+  let active = sections[0];
+  let pendingFrame = false;
 
-  function showSection() {
-    const requested = location.hash.slice(1);
-    const active = sections.find(section => section.id === requested) || sections[0];
-    for (const section of sections) section.hidden = section !== active;
-    for (const link of links) {
-      if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    }
-    if (requested !== 'main') window.scrollTo({ top: 0, behavior: 'instant' });
-  }
-
-  document.querySelector('.skip').addEventListener('click', (event) => {
-    event.preventDefault();
-    document.getElementById('main').focus();
-  });
-  window.addEventListener('hashchange', showSection);
-  showSection();
-})();
-</script>
-
-<script>
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-entering');
-        observer.unobserve(entry.target);
+  function markCurrent(section) {
+    for (const link of navLinks) {
+      if (link.hash.split('/').at(-1).replace('#', '') === section.id) {
+        link.setAttribute('aria-current', scrollView ? 'location' : 'page');
+      } else {
+        link.removeAttribute('aria-current');
       }
     }
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.band').forEach((section) => observer.observe(section));
-}
+  }
+
+  function updateScroll() {
+    pendingFrame = false;
+    const range = document.documentElement.scrollHeight - innerHeight;
+    progress.style.setProperty('--progress', range > 0 ? Math.min(1, scrollY / range) : 0);
+    backTop.hidden = scrollY < 420;
+
+    if (scrollView) {
+      const line = header.offsetHeight + 32;
+      const reachedEnd = range > 0 && scrollY >= range - 2;
+      active = reachedEnd ? sections.at(-1) :
+        sections.findLast(section => section.getBoundingClientRect().top <= line) || sections[0];
+      markCurrent(active);
+    }
+  }
+
+  function queueScrollUpdate() {
+    if (pendingFrame) return;
+    pendingFrame = true;
+    requestAnimationFrame(updateScroll);
+  }
+
+  function showRoute(animate = false) {
+    const [view, target] = location.hash.slice(1).split('/');
+    scrollView = view === '' || view === 'all';
+    active = sections.find(section => section.id === (scrollView ? target : view)) || sections[0];
+    for (const section of sections) section.hidden = !scrollView && section !== active;
+    for (const link of sectionLinks) {
+      const id = link.hash.split('/').at(-1).replace('#', '');
+      link.hash = scrollView ? 'all/' + id : id;
+    }
+    toggle.textContent = scrollView ? 'Section view' : 'Scroll view';
+    markCurrent(active);
+
+    if (scrollView && target) {
+      active.scrollIntoView({ behavior: animate && !motion.matches ? 'smooth' : 'instant' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    queueScrollUpdate();
+  }
+
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    location.hash = scrollView ? active.id : 'all/' + active.id;
+  });
+  backTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: motion.matches ? 'instant' : 'smooth' });
+    if (scrollView && location.hash !== '#all/home') history.replaceState(null, '', '#all/home');
+    header.querySelector('.brand').focus({ preventScroll: true });
+  });
+  document.querySelector('.skip').addEventListener('click', event => {
+    event.preventDefault();
+    main.focus();
+  });
+  window.addEventListener('hashchange', () => showRoute(true));
+  window.addEventListener('scroll', queueScrollUpdate, { passive: true });
+
+  function updateHeaderHeight() {
+    main.style.setProperty('--header-height', header.offsetHeight + 'px');
+    queueScrollUpdate();
+  }
+
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(header);
+  window.addEventListener('resize', updateHeaderHeight);
+  updateHeaderHeight();
+  showRoute();
+
+  if ('IntersectionObserver' in window && !motion.matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('has-entered');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: .1 });
+    main.querySelectorAll('.band > h2, .card, .timeline article').forEach(item => observer.observe(item));
+  }
+})();
 </script>
 
 <script>
