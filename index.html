@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Rajendra Jatav's cybersecurity portfolio featuring Splunk, Cisco Packet Tracer, and Python security projects.">
+<meta name="description" content="Rajendra Jatav's cybersecurity portfolio featuring SignalTrace, CaseTrace, and ScopeReview.">
 <title>Rajendra Jatav | Cybersecurity Portfolio</title>
 <style>
 :root{color-scheme:dark;--bg:#101618;--panel:#182123;--ink:#f1f5ea;--muted:#b6c5bf;--accent:#d2f68e;--line:#364543}
@@ -49,6 +49,8 @@ body { isolation: isolate; }
 .resume-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto}
 .hero-resume{margin-inline-start:1rem;display:inline-block}
 @media(max-width:760px){.resume-grid{grid-template-columns:1fr}}
+.lab-heading { margin-block: clamp(2rem, 5vw, 3.5rem) 1rem; }
+#projects .grid { align-items: start; }
 </style>
 </head>
 <body>
@@ -60,11 +62,32 @@ body { isolation: isolate; }
 <div><p class="location">Bhopal, Madhya Pradesh</p><h1 id="name">Rajendra<br>Jatav</h1><p class="intro">Computer science graduate and M.Tech AI student with hands-on projects in security monitoring, network simulation, and Android permission analysis.</p><a class="button" href="#projects">Explore projects</a><a class="hero-resume" href="#resume">View Resume</a></div>
 <aside class="profile"><p class="eyebrow">Roles I’m targeting</p><h2>Cybersecurity &amp; network operations</h2><ul><li>SOC Analyst L1</li><li>Junior Cybersecurity Analyst</li><li>Network Engineer Trainee / NOC L1</li><li>Desktop Support L1</li></ul></aside>
 </section>
-<section class="band" id="projects" aria-labelledby="projects-title"><h2 id="projects-title">Selected projects</h2><div class="grid">
+<section class="band" id="projects" aria-labelledby="projects-title">
+<h2 id="projects-title">Selected projects</h2>
+<div class="grid">
+<article class="card"><p class="eyebrow">Security operations</p><h3>SignalTrace</h3>
+<p>A mini-SIEM that brings Linux SSH logs and Windows Security events into a React dashboard for alert triage and investigation.</p>
+<ul class="chips" aria-label="Tools"><li>TypeScript</li><li>Node.js</li><li>Express</li><li>React</li></ul>
+<details><summary>Detection &amp; investigation</summary><p>Time-window rules flag repeated authentication failures and successful logins after failures. Investigators can review raw evidence, track case status, generate rule-based briefings, and export incident reports. Alerts include MITRE ATT&amp;CK mappings.</p></details>
+</article>
+<article class="card"><p class="eyebrow">Digital forensics</p><h3>CaseTrace</h3>
+<p>A case-based DFIR workbench that hashes evidence and brings Windows event logs, USB records, browser history, and forensic tool exports into a filterable UTC timeline.</p>
+<ul class="chips" aria-label="Tools"><li>Python</li><li>Flask</li><li>SQLite</li><li>Volatility 3</li><li>Autopsy</li></ul>
+<details><summary>Evidence &amp; reporting</summary><p>Records integrity checks using MD5 and SHA-256, flags suspicious file extensions for review, and exports analyst findings with references back to the evidence.</p></details>
+</article>
+<article class="card"><p class="eyebrow">Vulnerability management</p><h3>ScopeReview</h3>
+<p>A web security dashboard that consolidates imported asset inventories and assessment findings for review and remediation.</p>
+<ul class="chips" aria-label="Tools"><li>Python</li><li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Docker</li></ul>
+<details><summary>Analysis &amp; reporting</summary><p>Reviews captured HTTP headers and TLS configuration, prioritizes findings using imported CVSS scores, and generates PDF reports with evidence and remediation guidance.</p></details>
+</article>
+</div>
+<h3 class="lab-heading">Hands-on labs</h3>
+<div class="grid">
 <article class="card"><p class="eyebrow">Security operations</p><h3>Virtual SOC Lab</h3><p>Built a VMware lab with Windows, Active Directory, and Splunk to practice security monitoring.</p><ul class="chips" aria-label="Tools"><li>Splunk</li><li>VMware</li><li>Active Directory</li></ul><details><summary>What I practiced</summary><p>Searching and reviewing logs in Splunk. Separate TryHackMe exercises covered phishing investigation, SIEM fundamentals, and introductory EDR concepts.</p></details></article>
 <article class="card"><p class="eyebrow">Networking</p><h3>Network Simulation Lab</h3><p>Used Cisco Packet Tracer to simulate network topologies and test connectivity.</p><ul class="chips" aria-label="Tools"><li>Packet Tracer</li><li>TCP/IP</li></ul><details><summary>What I practiced</summary><p>Basic network configuration, topology simulation, and connectivity checks in a classroom-style lab environment.</p></details></article>
 <article class="card"><p class="eyebrow">Security scripting</p><h3>Android App &amp; Permission Scanner</h3><p>Built a Python and ADB project to identify hidden apps and review app permissions on Android.</p><ul class="chips" aria-label="Tools"><li>Python</li><li>ADB</li><li>Android</li></ul><details><summary>What the scanner does</summary><p>Surfaces app and permission information for manual review. That information helps identify what warrants a closer look.</p></details></article>
-</div></section>
+</div>
+</section>
 <section class="band split" id="skills" aria-labelledby="skills-title">
 <div><h2 id="skills-title">Technical skills</h2><p class="intro">Cybrom Technology training and hands-on lab practice</p></div>
 <div class="timeline">
