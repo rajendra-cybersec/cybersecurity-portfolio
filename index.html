@@ -126,12 +126,32 @@ main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
 .lab-heading { margin-block: clamp(2rem, 5vw, 3.5rem) 1rem; }
 #projects .grid { align-items: start; }
 
+
+.stats,.spotlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-bottom:1.5rem}
+.stats div,.spotlights a{padding:1rem;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#203a32,var(--panel))}
+.stats strong{display:block;color:var(--accent);font:700 clamp(1.5rem,4vw,2.8rem)/1.1 ui-monospace,monospace}
+.spotlights a{font-weight:700;text-decoration:none}.spotlights a:hover{border-color:var(--accent)}
+.spotlights small{display:block;font-weight:400;color:var(--muted)}
+.filters,.footer-links{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.filters[hidden],#projects [hidden]{display:none}
+.filters button{cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:.4rem .7rem;background:var(--panel);color:var(--ink);font:inherit}
+.filters button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+.filters button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#projects article[id]{scroll-margin-top:calc(var(--header-height,80px) + 16px)}
+#projects article:target{border-color:var(--accent)}
+.faq details{padding:.75rem 1rem;margin-bottom:.6rem;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.faq summary{cursor:pointer;font-weight:700}.faq p{margin-top:.5rem;color:var(--muted)}
+.footer-links{margin:0;padding:.6rem 0 0;min-height:0;justify-content:flex-start}
+@media(max-width:620px){.spotlights{grid-template-columns:1fr}.stats{gap:.35rem}.stats div{padding:.55rem;font-size:.85rem}}
+.timeline article {position:relative}
+.timeline article::before {content:"";position:absolute;top:.38rem;left:-.37rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 .22rem var(--bg)}
+@media(prefers-reduced-motion:no-preference){.stats > .has-entered:nth-child(2),.spotlights > .has-entered:nth-child(2){animation-delay:.07s}.stats > .has-entered:nth-child(3),.spotlights > .has-entered:nth-child(3){animation-delay:.14s}}
 </style>
 </head>
 <body>
 <canvas class="digital-rain" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
-<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#home">Rajendra Jatav</a><div class="nav-links"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#certifications">Certifications</a><a href="#resume">Resume</a><a href="#connect">Connect</a></div></nav><div class="reading-progress" aria-hidden="true"></div></header>
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#home">Rajendra Jatav</a><div class="nav-links"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#certifications">Certifications</a><a href="#resume">Resume</a><a href="#faq">FAQ</a><a href="#connect">Connect</a></div></nav><div class="reading-progress" aria-hidden="true"></div></header>
 <main class="wrap" id="main" tabindex="-1">
 <section class="hero" id="home" aria-labelledby="name">
 <div><p class="location">Bhopal, Madhya Pradesh</p><h1 id="name">Rajendra<br>Jatav</h1><p class="intro">Computer science graduate and M.Tech AI student with hands-on projects in security monitoring, network simulation, and Android permission analysis.</p><a class="button" href="#projects">Explore projects</a><a class="hero-resume" href="#resume">View Resume</a></div>
@@ -139,25 +159,28 @@ main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
 </section>
 <section class="band" id="projects" aria-labelledby="projects-title">
 <h2 id="projects-title">Selected projects</h2>
-<div class="grid">
-<article class="card"><p class="eyebrow">Security operations</p><h3>SignalTrace</h3>
+<div class="stats" aria-label="Portfolio at a glance"><div><strong>3</strong>Featured projects</div><div><strong>3</strong>Hands-on labs</div><div><strong>2</strong>Résumé formats</div></div>
+<div class="spotlights" aria-label="Featured project shortcuts"><a href="#signaltrace">SignalTrace<small>SOC investigation</small></a><a href="#casetrace">CaseTrace<small>Digital forensics</small></a><a href="#scopereview">ScopeReview<small>Vulnerability reporting</small></a></div>
+<div class="filters" role="group" aria-label="Filter projects" hidden><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="featured" aria-pressed="false">Featured</button><button type="button" data-filter="labs" aria-pressed="false">Labs</button><span role="status"></span></div>
+<div class="grid" id="featured-projects">
+<article class="card" id="signaltrace"><p class="eyebrow">Security operations</p><h3>SignalTrace</h3>
 <p>A mini-SIEM that brings Linux SSH logs and Windows Security events into a React dashboard for alert triage and investigation.</p>
 <ul class="chips" aria-label="Tools"><li>TypeScript</li><li>Node.js</li><li>Express</li><li>React</li></ul>
 <details><summary>Detection &amp; investigation</summary><p>Time-window rules flag repeated authentication failures and successful logins after failures. Investigators can review raw evidence, track case status, generate rule-based briefings, and export incident reports. Alerts include MITRE ATT&amp;CK mappings.</p></details>
 </article>
-<article class="card"><p class="eyebrow">Digital forensics</p><h3>CaseTrace</h3>
+<article class="card" id="casetrace"><p class="eyebrow">Digital forensics</p><h3>CaseTrace</h3>
 <p>A case-based DFIR workbench that hashes evidence and brings Windows event logs, USB records, browser history, and forensic tool exports into a filterable UTC timeline.</p>
 <ul class="chips" aria-label="Tools"><li>Python</li><li>Flask</li><li>SQLite</li><li>Volatility 3</li><li>Autopsy</li></ul>
 <details><summary>Evidence &amp; reporting</summary><p>Records integrity checks using MD5 and SHA-256, flags suspicious file extensions for review, and exports analyst findings with references back to the evidence.</p></details>
 </article>
-<article class="card"><p class="eyebrow">Vulnerability management</p><h3>ScopeReview</h3>
+<article class="card" id="scopereview"><p class="eyebrow">Vulnerability management</p><h3>ScopeReview</h3>
 <p>A web security dashboard that consolidates imported asset inventories and assessment findings for review and remediation.</p>
 <ul class="chips" aria-label="Tools"><li>Python</li><li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Docker</li></ul>
 <details><summary>Analysis &amp; reporting</summary><p>Reviews captured HTTP headers and TLS configuration, prioritizes findings using imported CVSS scores, and generates PDF reports with evidence and remediation guidance.</p></details>
 </article>
 </div>
 <h3 class="lab-heading">Hands-on labs</h3>
-<div class="grid">
+<div class="grid" id="hands-on-labs">
 <article class="card"><p class="eyebrow">Security operations</p><h3>Virtual SOC Lab</h3><p>Built a VMware lab with Windows, Active Directory, and Splunk to practice security monitoring.</p><ul class="chips" aria-label="Tools"><li>Splunk</li><li>VMware</li><li>Active Directory</li></ul><details><summary>What I practiced</summary><p>Searching and reviewing logs in Splunk. Separate TryHackMe exercises covered phishing investigation, SIEM fundamentals, and introductory EDR concepts.</p></details></article>
 <article class="card"><p class="eyebrow">Networking</p><h3>Network Simulation Lab</h3><p>Used Cisco Packet Tracer to simulate network topologies and test connectivity.</p><ul class="chips" aria-label="Tools"><li>Packet Tracer</li><li>TCP/IP</li></ul><details><summary>What I practiced</summary><p>Basic network configuration, topology simulation, and connectivity checks in a classroom-style lab environment.</p></details></article>
 <article class="card"><p class="eyebrow">Security scripting</p><h3>Android App &amp; Permission Scanner</h3><p>Built a Python and ADB project to identify hidden apps and review app permissions on Android.</p><ul class="chips" aria-label="Tools"><li>Python</li><li>ADB</li><li>Android</li></ul><details><summary>What the scanner does</summary><p>Surfaces app and permission information for manual review. That information helps identify what warrants a closer look.</p></details></article>
@@ -174,7 +197,7 @@ main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
 <article><h3>Security operations</h3><p>Splunk, SIEM fundamentals, log analysis, phishing analysis, and EDR fundamentals.</p></article>
 </div>
 </section>
-<section class="band split" id="background" aria-labelledby="background-title"><div><h2 id="background-title">Education &amp; training</h2></div><div class="timeline"><article><h3>M.Tech in Artificial Intelligence</h3><p>SAGE University, Bhopal · Expected 2028</p></article><article><h3>B.Tech in CSE (Data Science)</h3><p>Prestige Institute of Management and Research, Bhopal · RGPV affiliated · 2026</p></article><article><h3>Cybersecurity training</h3><p>Cybrom Technology Pvt. Ltd., Bhopal</p></article></div></section>
+<section class="band split" id="background" aria-labelledby="background-title"><div><h2 id="background-title">My learning journey</h2></div><div class="timeline"><article><h3>M.Tech in Artificial Intelligence</h3><p>SAGE University, Bhopal · Expected 2028</p></article><article><h3>B.Tech in CSE (Data Science)</h3><p>Prestige Institute of Management and Research, Bhopal · RGPV affiliated · 2026</p></article><article><h3>Cybersecurity training</h3><p>Cybrom Technology Pvt. Ltd., Bhopal</p></article></div></section>
 <section class="band" id="certifications" aria-labelledby="certifications-title">
 <h2 id="certifications-title">Certifications &amp; badges</h2>
 <div class="grid">
@@ -190,6 +213,12 @@ main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
 <article class="card"><h3>Designed Resume</h3><p>Formatted PDF for sharing directly with recruiters.</p><div class="resume-actions"><a class="button" href="Rajendra_Jatav_Designed_Resume.pdf">Preview PDF</a><a href="Rajendra_Jatav_Designed_Resume.pdf" download>Download PDF</a></div></article>
 </div>
 </section>
+<section class="band split faq" id="faq" aria-labelledby="faq-title">
+<h2 id="faq-title">Portfolio FAQ</h2><div>
+<details><summary>Where should I start for SOC work?</summary><p><a href="#signaltrace">SignalTrace</a> covers log investigation and alert triage. <a href="#casetrace">CaseTrace</a> covers forensic evidence and incident timelines.</p></details>
+<details><summary>Which roles are you targeting?</summary><p>Entry-level SOC, cybersecurity analysis, network operations, and desktop support roles.</p></details>
+<details><summary>Where can I download your résumé?</summary><p>Both the Word and PDF versions are in the <a href="#resume">Resume section</a>.</p></details>
+</div></section>
 <section class="band split" id="connect" aria-labelledby="connect-title">
 <div><h2 id="connect-title">Connect</h2></div>
 <div class="timeline">
@@ -199,7 +228,7 @@ main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
 </div>
 </section>
 </main>
-<footer><div class="wrap">Rajendra Jatav · Cybersecurity portfolio</div></footer>
+<footer><div class="wrap"><strong>Rajendra Jatav</strong><nav class="footer-links" aria-label="Footer links"><a href="#projects">Projects</a><a href="#resume">Resume</a><a href="https://www.linkedin.com/in/rajendra-cybersec/">LinkedIn</a><a href="https://github.com/rajendra-cybersec">GitHub</a><a href="https://tryhackme.com/p/rajendra.cybersec">TryHackMe</a></nav></div></footer>
 <button class="back-top" type="button" hidden>Back to top</button>
 
 <script>
@@ -266,7 +295,7 @@ main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
         observer.unobserve(entry.target);
       }
     }, { threshold: .1 });
-    main.querySelectorAll('.band > h2, .card, .timeline article').forEach(item => observer.observe(item));
+    main.querySelectorAll('.band > h2, .card, .timeline article, .stats > div, .spotlights > a, .faq details').forEach(item => observer.observe(item));
   }
 })();
 </script>
@@ -331,6 +360,33 @@ main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
   window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange', updateMotion);
   reducedMotion.addEventListener('change', updateMotion);
+})();
+</script>
+<script>
+(() => {
+  const filters = document.querySelector('.filters');
+  const buttons = [...filters.querySelectorAll('button')];
+  const featured = document.getElementById('featured-projects');
+  const labs = document.getElementById('hands-on-labs');
+  const heading = document.querySelector('.lab-heading');
+  function show(type) {
+    featured.hidden = type === 'labs';
+    labs.hidden = heading.hidden = type === 'featured';
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === type)));
+    const count = (featured.hidden ? 0 : featured.children.length) + (labs.hidden ? 0 : labs.children.length);
+    filters.querySelector('[role="status"]').textContent = count + ' shown';
+  }
+  buttons.forEach(button => {
+    button.addEventListener('click', () => show(button.dataset.filter));
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => {
+      const card = document.getElementById(link.hash.slice(1));
+      if (card && featured.contains(card) && featured.hidden) show('featured');
+    });
+  });
+  filters.hidden = false;
+  show('all');
 })();
 </script>
 </body>
