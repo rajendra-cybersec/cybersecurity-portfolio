@@ -154,6 +154,12 @@ main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
 .social-rail a:hover .social-label,.social-rail a:focus-visible .social-label{visibility:visible}
 @media(min-width:761px) and (max-width:1120px){main.wrap{padding-right:max(64px,5vw)}}
 @media(max-width:760px){.social-rail{top:auto;bottom:1rem;right:auto;left:1rem;transform:none;grid-auto-flow:column;border-right:1px solid var(--line);border-radius:10px}.social-label{display:none}footer{padding-bottom:86px}}
+
+.credentials-grid .credential{border-top:2px solid #75a985;min-width:0}
+.credential .eyebrow{color:var(--accent);letter-spacing:.035em}
+.credential-courses{margin:0;padding-inline-start:1.15rem;color:var(--muted)}
+.credential-meta{margin-top:auto;padding-top:.75rem;border-top:1px solid var(--line)}
+.credential-meta a{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -208,11 +214,30 @@ main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
 </section>
 <section class="band split" id="background" aria-labelledby="background-title"><div><h2 id="background-title">My learning journey</h2></div><div class="timeline"><article><h3>M.Tech in Artificial Intelligence</h3><p>SAGE University, Bhopal · Expected 2028</p></article><article><h3>B.Tech in CSE (Data Science)</h3><p>Prestige Institute of Management and Research, Bhopal · RGPV affiliated · 2026</p></article><article><h3>Cybersecurity training</h3><p>Cybrom Technology Pvt. Ltd., Bhopal</p></article></div></section>
 <section class="band" id="certifications" aria-labelledby="certifications-title">
-<h2 id="certifications-title">Certifications &amp; badges</h2>
-<div class="grid">
-<article class="card"><p class="eyebrow">Cisco · 2025</p><h3>Cisco coursework certificates</h3><ul><li>Networking</li><li>CyberOps</li><li>Cybersecurity Essentials</li></ul></article>
-<article class="card"><p class="eyebrow">EU Cyber Academy · 2026</p><h3>CRPO</h3></article>
-<article class="card"><p class="eyebrow">TryHackMe</p><h3>Defensive Toolsmith</h3><p>Training badge</p><div class="resume-actions"><a href="https://tryhackme.com/p/rajendra.cybersec">View TryHackMe profile</a></div></article>
+<h2 id="certifications-title">Certifications &amp; training</h2>
+<div class="grid credentials-grid">
+  <article class="card credential">
+    <p class="eyebrow">Coursework · Cisco Networking Academy</p>
+    <h3>Cisco coursework certificates</h3>
+    <ul class="credential-courses">
+      <li>Introduction to Networks</li>
+      <li>CyberOps Associate coursework</li>
+      <li>Cybersecurity Essentials</li>
+    </ul>
+    <p class="credential-meta"><time datetime="2025">2025</time></p>
+  </article>
+  <article class="card credential">
+    <p class="eyebrow">Certification · EU Cyber Academy</p>
+    <h3>Certified Ransomware Protection Officer</h3>
+    <p>CRPO</p>
+    <p class="credential-meta"><time datetime="2026">2026</time></p>
+  </article>
+  <article class="card credential">
+    <p class="eyebrow">Training badge · TryHackMe</p>
+    <h3>Defensive Toolsmith</h3>
+    <p>Hands-on blue team learning on TryHackMe.</p>
+    <div class="credential-meta"><a href="https://tryhackme.com/p/rajendra.cybersec">View TryHackMe profile</a></div>
+  </article>
 </div>
 </section>
 <section class="band" id="resume" aria-labelledby="resume-title">
