@@ -22,7 +22,7 @@ I'm a Computer Science graduate and M.Tech AI student in Bhopal, India. I traine
 
 ## Resumes and credentials
 
-- [ATS Resume (.docx)](https://rajendra-cybersec.github.io/cybersecurity-portfolio/Rajendra_Jatav_ATS_Resume.docx) · [Designed Resume (.pdf)](https://rajendra-cybersec.github.io/cybersecurity-portfolio/Rajendra_Jatav_Designed_Resume.pdf)
+- [ATS Resume (.pdf)](https://rajendra-cybersec.github.io/cybersecurity-portfolio/Rajendra_Jatav_ATS_Resume.pdf) · [Designed Resume (.pdf)](https://rajendra-cybersec.github.io/cybersecurity-portfolio/Rajendra_Jatav_Designed_Resume.pdf)
 - [Certifications and badges](https://rajendra-cybersec.github.io/cybersecurity-portfolio/#certifications)
 
 ## Run locally
