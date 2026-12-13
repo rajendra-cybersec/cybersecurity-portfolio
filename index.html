@@ -161,17 +161,51 @@ main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
 .credential-courses{margin:0;padding-inline-start:1.15rem;color:var(--muted)}
 .credential-meta{margin-top:auto;padding-top:.75rem;border-top:1px solid var(--line)}
 .credential-meta a{color:var(--accent)}
+
+.wrap{max-width:1250px}
+.brand:before{content:'›_ ';font: bold 1.2rem monospace;color:var(--accent)}
+.nav-links{font-size:.94rem}
+.menu{padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--accent);font:inherit}
+.hero{padding-block:clamp(42px,6vw,88px);grid-template-columns:1.25fr 1fr}
+.hero h1{letter-spacing:-.06em;font-size:clamp(3.6rem,8vw,6.3rem)}
+.intro{font-size:clamp(1rem,1.4vw,1.14rem);line-height:1.65}
+.profile{background:radial-gradient(ellipse at top right,#254837,#142321 75%);border-radius:18px}
+.profile ul{list-style:none;padding:0}
+.profile li{padding:7px 0;border-top:1px solid #ffffff16;display:flex;gap:12px;align-items:baseline}
+.profile li:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.social-rail{position:static;transform:none;display:flex;margin-top:16px;border:0;background:none;padding:0}
+.social-rail a{border:1px solid var(--line);background:#132421}
+.social-label{top:110%;right:auto}
+main.wrap{padding-inline:clamp(20px,5vw,64px)}
+#projects .grid{align-items:stretch}
+.card{min-width:0;overflow-wrap:anywhere}
+#featured-projects .card{border-top:2px solid var(--accent);background:linear-gradient(145deg,#20392f,#131f20)}
+#featured-projects h3{font-size:1.8rem;letter-spacing:-.035em}
+#featured-projects details a{display:inline-block;margin-top:12px;color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+ .social-rail a,.button{transition:transform .2s,border-color .2s}
+ .social-rail a:hover,.button:hover{transform:translateY(-3px);border-color:var(--accent)}
+}
+@media(max-width:1040px){
+ .menu:not([hidden]){display:block;cursor:pointer}
+ .nav-links{width:100%;display:grid;grid-template-columns:1fr 1fr;max-height:65vh;overflow:auto}
+ .menu[aria-expanded=false]:not([hidden]) + .nav-links{display:none}
+ .nav-links a{padding:.55rem}
+ .grid{grid-template-columns:1fr}
+ .hero{grid-template-columns:1fr 1fr;gap:22px}
+}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:clamp(3.5rem,15vw,5rem)}footer{padding-bottom:36px}}
 </style>
 </head>
 <body>
 <canvas class="digital-rain" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
-<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#home">Rajendra Jatav</a><div class="nav-links"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#certifications">Certifications</a><a href="#resume">Resume</a><a href="#faq">FAQ</a><a href="#connect">Connect</a></div></nav><div class="reading-progress" aria-hidden="true"></div></header>
-<aside class="social-rail" aria-label="Social profiles"><a href="https://www.linkedin.com/in/rajendra-cybersec/" aria-label="LinkedIn"><span aria-hidden="true">in</span><span class="social-label" aria-hidden="true">LinkedIn</span></a><a href="https://github.com/rajendra-cybersec" aria-label="GitHub"><span aria-hidden="true">GH</span><span class="social-label" aria-hidden="true">GitHub</span></a><a href="https://tryhackme.com/p/rajendra.cybersec" aria-label="TryHackMe"><span aria-hidden="true">THM</span><span class="social-label" aria-hidden="true">TryHackMe</span></a></aside>
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#home">Rajendra Jatav</a><button class="menu" hidden aria-controls="links" aria-expanded="false">Menu ☰</button><div class="nav-links" id="links"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#certifications">Certifications</a><a href="#resume">Resume</a><a href="#faq">FAQ</a><a href="#connect">Connect</a></div></nav><div class="reading-progress" aria-hidden="true"></div></header>
+
 <main class="wrap" id="main" tabindex="-1">
 <section class="hero" id="home" aria-labelledby="name">
-<div><p class="location">Bhopal, Madhya Pradesh</p><h1 id="name">Rajendra<br>Jatav</h1><p class="intro">Computer science graduate and M.Tech AI student with hands-on projects in security monitoring, network simulation, and Android permission analysis.</p><a class="button" href="#projects">Explore projects</a><a class="hero-resume" href="#resume">View Resume</a></div>
-<aside class="profile"><p class="eyebrow">Roles I’m targeting</p><h2>Cybersecurity &amp; network operations</h2><ul><li>SOC Analyst L1</li><li>Junior Cybersecurity Analyst</li><li>Network Engineer Trainee / NOC L1</li><li>Desktop Support L1</li></ul></aside>
+<div><p class="location">Bhopal, Madhya Pradesh</p><h1 id="name">Rajendra<br>Jatav</h1><p class="intro">I’m a Computer Science graduate pursuing an M.Tech in Cyber Security. I build tools to investigate login alerts, reconstruct incident timelines and prioritize web security findings.</p><a class="button" href="#projects">Explore projects</a><a class="hero-resume" href="#resume">View resume</a><aside class="social-rail" aria-label="Social profiles"><a href="https://www.linkedin.com/in/rajendra-cybersec/" aria-label="LinkedIn"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="currentColor"/><path fill="#142222" d="M5 9h3v10H5zm5 0h3v1.4C15 7.6 20 8 20 13v6h-3v-5c0-3-4-3-4 0v5h-3z"/><circle cx="6.5" cy="6" r="1.65" fill="#142222"/></svg><span class="social-label" aria-hidden="true">LinkedIn</span></a><a href="https://github.com/rajendra-cybersec" aria-label="GitHub"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1a11 11 0 0 0-3.5 21.43c.55.1.75-.24.75-.53v-2.05c-3.1.66-3.75-1.3-3.75-1.3-.5-1.3-1.25-1.6-1.25-1.6-1-.7.08-.68.08-.68 1.1.08 1.69 1.14 1.69 1.14 1 1.7 2.6 1.21 3.25.91.1-.72.4-1.21.72-1.49-2.45-.28-5.04-1.23-5.04-5.48 0-1.2.43-2.2 1.14-2.97-.12-.28-.5-1.41.11-2.94 0 0 .93-.3 3.03 1.13a10.3 10.3 0 0 1 5.54 0c2.1-1.43 3.02-1.13 3.02-1.13.62 1.53.24 2.66.12 2.94.71.77 1.14 1.77 1.14 2.97 0 4.26-2.6 5.2-5.06 5.47.4.34.75 1.02.75 2.06v3.02c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg><span class="social-label" aria-hidden="true">GitHub</span></a><a href="https://tryhackme.com/p/rajendra.cybersec" aria-label="TryHackMe"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path stroke="currentColor" fill="none" stroke-width="2" d="M6 19a5 5 0 0 1-1-9 7 7 0 0 1 14 1 4 4 0 0 1-1 8H6Z M8 10l3 3-3 3m5 0h4"/></svg><span class="social-label" aria-hidden="true">TryHackMe</span></a></aside></div>
+<aside class="profile"><p class="eyebrow">Roles I’m targeting</p><h2>Cybersecurity &amp; network operations</h2><ul><li>SOC Analyst L1</li><li>Cybersecurity Analyst</li><li>Network Engineer / NOC Analyst</li><li>Digital Forensics Analyst</li><li>Vulnerability Assessment Analyst</li><li>IT Support Engineer</li></ul></aside>
 </section>
 <section class="band" id="projects" aria-labelledby="projects-title">
 <h2 id="projects-title">Selected projects</h2>
@@ -180,17 +214,17 @@ main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
 <div class="filters" role="group" aria-label="Filter projects" hidden><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="featured" aria-pressed="false">Featured</button><button type="button" data-filter="labs" aria-pressed="false">Labs</button><span role="status"></span></div>
 <div class="grid" id="featured-projects">
 <article class="card" id="signaltrace"><p class="eyebrow">Security operations</p><h3>SignalTrace</h3>
-<p>A mini-SIEM that brings Linux SSH logs and Windows Security events into a React dashboard for alert triage and investigation.</p>
+<p>I built a mini-SIEM to flag repeated login failures followed by a successful login across Linux SSH and Windows security logs.</p>
 <ul class="chips" aria-label="Tools"><li>TypeScript</li><li>Node.js</li><li>Express</li><li>React</li></ul>
-<details><summary>Detection &amp; investigation</summary><p>Time-window rules flag repeated authentication failures and successful logins after failures. Investigators can review raw evidence, track case status, generate rule-based briefings, and export incident reports. Alerts include MITRE ATT&amp;CK mappings.</p></details>
+<details><summary>Detection &amp; investigation</summary><p>Time-window rules flag repeated authentication failures and successful logins after failures. Investigators can review raw evidence, track case status, generate rule-based briefings, and export incident reports. Alerts include MITRE ATT&amp;CK mappings.</p><a href="https://github.com/rajendra-cybersec/signaltrace-soc-platform">View source on GitHub ↗</a></details>
 </article>
 <article class="card" id="casetrace"><p class="eyebrow">Digital forensics</p><h3>CaseTrace</h3>
-<p>A case-based DFIR workbench that hashes evidence and brings Windows event logs, USB records, browser history, and forensic tool exports into a filterable UTC timeline.</p>
+<p>I combined Windows events, USB activity and browser history into a UTC timeline and tested the EVTX parser on 2,261 records.</p>
 <ul class="chips" aria-label="Tools"><li>Python</li><li>Flask</li><li>SQLite</li><li>Volatility 3</li><li>Autopsy</li></ul>
 <details><summary>Evidence &amp; reporting</summary><p>Records integrity checks using MD5 and SHA-256, flags suspicious file extensions for review, and exports analyst findings with references back to the evidence.</p></details>
 </article>
 <article class="card" id="scopereview"><p class="eyebrow">Vulnerability management</p><h3>ScopeReview</h3>
-<p>A web security dashboard that consolidates imported asset inventories and assessment findings for review and remediation.</p>
+<p>I built a dashboard to group imported Nmap and Nuclei findings by asset, prioritize risks and export remediation reports.</p>
 <ul class="chips" aria-label="Tools"><li>Python</li><li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Docker</li></ul>
 <details><summary>Analysis &amp; reporting</summary><p>Reviews captured HTTP headers and TLS configuration, prioritizes findings using imported CVSS scores, and generates PDF reports with evidence and remediation guidance.</p></details>
 </article>
@@ -213,7 +247,7 @@ main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
 <article><h3>Security operations</h3><p>Splunk, SIEM fundamentals, log analysis, phishing analysis, and EDR fundamentals.</p></article>
 </div>
 </section>
-<section class="band split" id="background" aria-labelledby="background-title"><div><h2 id="background-title">My learning journey</h2></div><div class="timeline"><article><h3>M.Tech in Artificial Intelligence</h3><p>SAGE University, Bhopal · Expected 2028</p></article><article><h3>B.Tech in CSE (Data Science)</h3><p>Prestige Institute of Management and Research, Bhopal · RGPV affiliated · 2026</p></article><article><h3>Cybersecurity training</h3><p>Cybrom Technology Pvt. Ltd., Bhopal</p></article></div></section>
+<section class="band split" id="background" aria-labelledby="background-title"><div><h2 id="background-title">My learning journey</h2></div><div class="timeline"><article><h3>M.Tech in Cyber Security</h3><p>SAGE University, Bhopal · Expected 2028</p></article><article><h3>B.Tech in CSE (Data Science)</h3><p>Prestige Institute of Management and Research, Bhopal · RGPV affiliated · 2026</p></article><article><h3>Cybersecurity training</h3><p>Cybrom Technology Pvt. Ltd., Bhopal</p></article></div></section>
 <section class="band" id="certifications" aria-labelledby="certifications-title">
 <h2 id="certifications-title">Certifications &amp; training</h2>
 <div class="grid credentials-grid">
@@ -224,20 +258,13 @@ main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
     <p class="credential-meta"><time datetime="2026">2026</time></p>
   </article>
   <article class="card credential">
-    <p class="eyebrow">Training certificate · Cybrom Technology Pvt. Ltd.</p>
-    <h3>Cybersecurity Training Certificate</h3>
-    <p>Seven-month program in networking, Windows Server, Active Directory, Linux, security monitoring, and vulnerability assessment.</p>
-    <p class="credential-meta"><time datetime="2026">2026</time></p>
-  </article>
-  <article class="card credential">
     <p class="eyebrow">Coursework · Cisco Networking Academy</p>
-    <h3>Cisco coursework certificates</h3>
+    <h3>Networking &amp; CyberOps</h3>
     <ul class="credential-courses">
-      <li>Introduction to Networks</li>
-      <li>CyberOps Associate coursework</li>
-      <li>Cybersecurity Essentials</li>
+      <li>Introduction to Networks · 2025</li>
+      <li>CyberOps Associate · 2025</li>
+      <li>Cybersecurity Essentials · 2024</li>
     </ul>
-    <p class="credential-meta"><time datetime="2025">2025</time></p>
   </article>
   <article class="card credential">
     <p class="eyebrow">Certification · EU Cyber Academy</p>
@@ -248,7 +275,7 @@ main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
   <article class="card credential">
     <p class="eyebrow">Training badge · TryHackMe</p>
     <h3>Defensive Toolsmith</h3>
-    <p>Practical labs in Splunk, ELK, EDR, and phishing investigation.</p>
+    <p>Investigated logs in Splunk and ELK, explored endpoint detection and triaged simulated phishing alerts.</p>
     <div class="credential-meta"><a href="https://tryhackme.com/p/rajendra.cybersec">View TryHackMe profile</a></div>
   </article>
 </div>
@@ -281,6 +308,18 @@ main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
 <script>
 (() => {
   const header = document.querySelector('header');
+  const menu = header.querySelector('.menu');
+  const compact = matchMedia('(max-width:1040px)');
+  function closeMenu(){ menu.setAttribute('aria-expanded','false'); }
+  function syncMenu(){ menu.hidden = !compact.matches; closeMenu(); }
+  compact.addEventListener('change', syncMenu);
+  syncMenu();
+  menu.onclick = () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+  header.addEventListener('click', e => { if(e.target.closest('a')) {closeMenu(); updateHeaderHeight();} });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true'){closeMenu(); menu.focus();}
+  });
+  document.addEventListener('click', e => { if(!header.contains(e.target)) closeMenu(); });
   const main = document.querySelector('main');
   const sections = [...main.querySelectorAll(':scope > section[id]')];
   const links = [...header.querySelectorAll('.nav-links a')];
@@ -438,3 +477,4 @@ main > section { scroll-margin-top: calc(var(--header-height, 80px) + 14px); }
 </script>
 </body>
 </html>
+
