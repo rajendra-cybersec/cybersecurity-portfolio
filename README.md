@@ -4,9 +4,15 @@
 
 **[Open the live portfolio](https://rajendra-cybersec.github.io/cybersecurity-portfolio/)** · [LinkedIn](https://www.linkedin.com/in/rajendra-cybersec/) · [TryHackMe](https://tryhackme.com/p/rajendra.cybersec)
 
-I'm a Computer Science graduate and M.Tech AI student in Bhopal, India. I trained in cybersecurity at Cybrom Technology and am pursuing SOC L1, junior cybersecurity, and network operations roles.
+I'm a Computer Science graduate and M.Tech in Cyber Security student in Bhopal, India. I trained in cybersecurity at Cybrom Technology and am pursuing SOC L1, junior cybersecurity, and network operations roles.
 
 ## Featured projects
+
+- [SignalTrace](https://rajendra-cybersec.github.io/cybersecurity-portfolio/#signaltrace) — SOC investigation and threat detection
+- [CaseTrace](https://rajendra-cybersec.github.io/cybersecurity-portfolio/#casetrace) — digital forensics and incident response
+- [ScopeReview](https://rajendra-cybersec.github.io/cybersecurity-portfolio/#scopereview) — vulnerability assessment and reporting
+
+## Labs
 
 | Project | What I built or practiced | Tools |
 | --- | --- | --- |
