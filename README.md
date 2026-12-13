@@ -1,6 +1,6 @@
 # Rajendra Jatav | Cybersecurity Portfolio
 
-[![Animated typing banner: SOC L1, cybersecurity, and network operations](https://readme-typing-svg.demolab.com?font=Fira+Code&size=19&duration=2700&pause=1000&color=D2F68E&background=101618&width=620&height=52&lines=SOC+L1+%7C+Security+Monitoring;Splunk+%7C+Windows+Server+%7C+Active+Directory;Network+Operations+%7C+Packet+Tracer+%7C+Wireshark)](https://rajendra-cybersec.github.io/cybersecurity-portfolio/)
+[![Animated typing banner: SOC L1, cybersecurity, and network operations](https://readme-typing-svg.demolab.com?font=Fira+Code&size=19&duration=2700&pause=1000&color=21836F&background=00000000&width=620&height=52&lines=SOC+L1+%7C+Security+Monitoring;Splunk+%7C+Windows+Server+%7C+Active+Directory;Network+Operations+%7C+Packet+Tracer+%7C+Wireshark)](https://rajendra-cybersec.github.io/cybersecurity-portfolio/)
 
 **[Open the live portfolio](https://rajendra-cybersec.github.io/cybersecurity-portfolio/)** · [LinkedIn](https://www.linkedin.com/in/rajendra-cybersec/) · [TryHackMe](https://tryhackme.com/p/rajendra.cybersec)
 
