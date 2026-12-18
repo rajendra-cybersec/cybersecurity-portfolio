@@ -4,7 +4,7 @@
 
 **[Open the live portfolio](https://rajendra-cybersec.github.io/cybersecurity-portfolio/)** · [LinkedIn](https://www.linkedin.com/in/rajendra-cybersec/) · [TryHackMe](https://tryhackme.com/p/rajendra.cybersec)
 
-I'm a Computer Science graduate and M.Tech in Cyber Security student in Bhopal, India. I trained in cybersecurity at Cybrom Technology and am pursuing SOC L1, junior cybersecurity, and network operations roles.
+I'm a Computer Science graduate and M.Tech Cyber Security & Forensic student in Bhopal, India. I trained in cybersecurity at Cybrom Technology and am pursuing SOC L1, junior cybersecurity, and network operations roles.
 
 ## Featured projects
 
